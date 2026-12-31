@@ -1,0 +1,5 @@
+{% load static %}
+<a class="card" {% if game.page %}href="{% url game.page %}"{% elif game.download %}href="{{ game.link }}"{% else %}href="{{ game.link }}" target="_blank" rel="noopener"{% endif %}>
+    <img src="{% static game.image %}" alt="{% if game.download %}Download {% endif %}{{ game.title }}">
+    {% if game.note %}<span class="card-note">Download <small>{{ game.note }}</small></span>{% endif %}
+</a>

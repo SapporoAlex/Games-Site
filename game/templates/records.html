@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Records - Hamster Games{% endblock %}
+{% block content %}
+<h1 class="page-title">Your records</h1>
+<p class="page-note">Saved in this browser on this device. No account needed.</p>
+<ul class="records">
+    <li>
+        <a href="{% url 'african_president' %}"><img src="{% static 'main/africanPresident.jpg' %}" alt=""></a>
+        <div><h2>African President</h2><p>Games won</p></div>
+        <strong data-record="africanPresidentWins">-</strong>
+    </li>
+    <li>
+        <a href="{% url 'animal_hangman' %}"><img src="{% static 'main/animalHangman.jpg' %}" alt=""></a>
+        <div><h2>Animal Hangman</h2><p>Games won</p></div>
+        <strong data-record="animalHangmanWins">-</strong>
+    </li>
+    <li>
+        <a href="{% url 'hammy_racing' %}"><img src="{% static 'main/hammyRacing.jpg' %}" alt=""></a>
+        <div><h2>Hammy Racing</h2><p>Fastest time</p></div>
+        <strong data-record="hammyRacingBestTime">-</strong>
+    </li>
+    <li>
+        <a href="{% url 'hammy_stop' %}"><img src="{% static 'main/icon.jpg' %}" alt=""></a>
+        <div><h2>Hammy Stop!</h2><p>Most nuts</p></div>
+        <strong data-record="hammyStopBestScore">-</strong>
+    </li>
+</ul>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'records.js' %}"></script>
+<script>
+    const records = HamsterRecords.all();
+    document.querySelectorAll('[data-record]').forEach(el => {
+        const value = records[el.dataset.record];
+        if (value === undefined) return;
+        el.textContent = el.dataset.record === 'hammyRacingBestTime' ? value.toFixed(2) + ' s' : value;
+    });
+</script>
+{% endblock %}

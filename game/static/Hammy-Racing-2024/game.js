@@ -45,30 +45,7 @@ let startTime;
 let gameOver = false;
 
 function saveTime(timeTaken) {
-    fetch('/hammy_racing/', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRFToken': getCSRFToken()
-        },
-        body: JSON.stringify({ 'time': timeTaken.toFixed(2) }),  // Use timeTaken here
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.message) {
-            console.log(data.message);
-        }
-    })
-    .catch(error => console.error('Error:', error));
-}
-
-// Function to get CSRF token (required if you have CSRF protection enabled)
-function getCSRFToken() {
-    const cookieValue = document.cookie
-        .split('; ')
-        .find(row => row.startsWith('csrftoken'))
-        ?.split('=')[1];
-    return cookieValue || '';
+    HamsterRecords.keepLowest('hammyRacingBestTime', Number(timeTaken.toFixed(2)));
 }
 
 function drawBackground() {

@@ -1,137 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-{% load static %}
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Select Category</title>
-    <link rel="icon" href="/static/main/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="{% static 'style.css' %}">
-</head>
-<body>
-    <span id="nav-bar" class="site-header site-header--full">
-        <a href="{% url 'home' %}"><img src="{% static 'main/logo.png' %}" id="game-img"></a>
-        <h1>Hamster Games</h1>
-        {% if user.is_authenticated %}
-        <p>Welcome, {{ user.username }}! </p>
-        <a class="button" href="{% url 'logout' %}">Log out</a>
-        {% else %}
-        <a class="button" href="{% url 'login' %}">Log in</a>
-        <a class="button" href="{% url 'signup' %}">Sign Up</a>
-        {% endif %}    
-    </span>
-
-    <span id="latest">
-        <a href="https://sapporoalex.github.io/Game-Defender-3D/"><img src="{% static 'main/defender-banner.jpg' %}" id="latest-img"></a>
-    </span>
-    <div class="container">
-        <h1>Library</h1>
-        <h2 class="category">Games</h2>
-        <section id="library">
-            <div class="game-grid">
-                <div class="game-item">
-                    <a href="{% url 'african_president' %}">
-                        <img src="{% static 'main/africanPresident.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="{% url 'animal_hangman' %}">
-                        <img src="{% static 'main/animalHangman.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="{% url 'block_by_block' %}">
-                        <img src="{% static 'main/bbb.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="{% url 'bust_a_nut' %}">
-                        <img src="{% static 'main/bustANut.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="https://sapporoalex.github.io/Game-Crazy-Cat-Lady/" target="_blank">
-                        <img src="{% static 'main/ccl3d.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="{% url 'cat_owner' %}">
-                        <img src="{% static 'main/catOwner.png' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="https://sapporoalex.github.io/Game-Defender/" target="_blank">
-                        <img src="{% static 'main/defender.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="https://sapporoalex.github.io/Game-Defender-3D/" target="_blank">
-                        <img src="{% static 'main/defender-hold-the-line.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="https://sapporoalex.github.io/Game-Dungeon-Quest/" target="_blank">
-                        <img src="{% static 'main/dungeon-quest.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="https://sapporoalex.github.io/Game-Dungeon-Quest-3D/" target="_blank">
-                        <img src="{% static 'main/dq3d.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="https://sapporoalex.github.io/earth-expert/" target="_blank">
-                        <img src="{% static 'main/ee.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="{% url 'hammy_racing' %}">
-                        <img src="{% static 'main/hammyRacing.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="{% url 'hammy_stop' %}">
-                        <img src="{% static 'main/icon.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="https://sapporoalex.github.io/Game-Hammy-Stop/" target="_blank">
-                        <img src="{% static 'main/hammy-stop-original.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="https://sapporoalex.github.io/Java-Platformer/" target="_blank">
-                        <img src="{% static 'main/lsim.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="{% url 'prefecture_perfect' %}">
-                        <img src="{% static 'main/prefecturePerfect.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="https://sapporoalex.github.io/Game-Snake/" target="_blank">
-                        <img src="{% static 'main/snake.jpg' %}" alt="">
-                    </a>
-                </div>
-                <div class="game-item">
-                    <a href="https://sapporoalex.github.io/Game-Unicorn-Jump/" target="_blank">
-                        <img src="{% static 'main/unicorn-jump.jpg' %}" alt="">
-                    </a>
-                </div>
-            </div>
-        </section>
-        <h2 class="category">Downloadable Games</h2>
-        <section id="downloads">
-            <div class="game-grid game-grid--downloads">
-                <div class="game-item">
-                    <a href="https://github.com/SapporoAlex/Whitestone-Throne-Download/releases/latest/download/Whitestone-Throne-Setup.exe">
-                        <img src="{% static 'main/whitestone-throne.jpg' %}" alt="Download Whitestone Throne">
-                        <span class="download-note">Download for Windows 10 and 11 (313 MB)</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Library - Hamster Games{% endblock %}
+{% block content %}
+<h1 class="page-title">Library</h1>
+<section class="row">
+    <h2>Downloadable Games</h2>
+    <div class="card-grid">
+        {% for game in downloads %}{% include '_card.html' %}{% endfor %}
+    </div>
+</section>
+<section class="row">
+    <h2>Games</h2>
+    <div class="card-grid">
+        {% for game in games %}{% include '_card.html' %}{% endfor %}
+    </div>
+</section>
+{% endblock %}

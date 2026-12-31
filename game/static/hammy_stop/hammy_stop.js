@@ -386,37 +386,8 @@ function resetGame() {
     gameLoop();
 }
 
-async function saveScore(score) {
-    try {
-        const response = await fetch('/hammy_stop/', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRFToken': getCSRFToken()
-            },
-            body: JSON.stringify({ 'score': score }),
-        });
-
-        if (!response.ok) {
-            const errorText = await response.text(); // Get the error message
-            console.error(`HTTP error! Status: ${response.status} - ${errorText}`);
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const data = await response.json();
-        console.log('Score saved successfully:', data);
-    } catch (error) {
-        console.error('Error saving score:', error);
-    }
-}
-
-// Function to get CSRF token (required if you have CSRF protection enabled)
-function getCSRFToken() {
-    const cookieValue = document.cookie
-        .split('; ')
-        .find(row => row.startsWith('csrftoken'))
-        ?.split('=')[1];
-    return cookieValue || '';
+function saveScore(score) {
+    HamsterRecords.keepHighest('hammyStopBestScore', score);
 }
 
 bgm.loop = true;

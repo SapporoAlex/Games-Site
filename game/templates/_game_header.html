@@ -1,0 +1,10 @@
+{% load static %}
+<header class="hg-header">
+    <a class="hg-brand" href="{% url 'home' %}">
+        <img src="{% static 'main/logo.png' %}" alt="Hamster Games">
+        <span class="hg-game-title">{{ title }}</span>
+    </a>
+    <nav class="hg-nav" aria-label="Main">
+        <a href="{% url 'select_game' %}">Exit</a>
+    </nav>
+</header>

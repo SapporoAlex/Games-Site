@@ -16,8 +16,11 @@ function createKeyboard() {
     });
 }
 
+let gameOver = false; // the page reloads by itself 2 seconds after the game ends
+
 // Handle guess submission to the Django backend
 function handleGuess(guess) {
+    if (gameOver) return;
     fetch('/animal_hangman/', {
         method: 'POST',
         headers: {
@@ -36,7 +39,9 @@ function handleGuess(guess) {
             document.getElementById('guessed-letters').textContent = data.guessed_letters;
     
             // Handle the game-over state
-            if (data.game_over) {
+            if (data.game_over && !gameOver) {
+                gameOver = true;
+                if (data.won) HamsterRecords.addWin('animalHangmanWins');
                 alert(data.message);
                 gameImage.className = "zoomed-image-5";
                 setTimeout(() => {

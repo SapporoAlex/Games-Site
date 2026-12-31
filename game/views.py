@@ -1,43 +1,25 @@
 from django.http import JsonResponse
-from django.shortcuts import render, redirect
-from django.contrib.auth import login
-from django.contrib.auth import logout as auth_logout
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import UserCreationForm
-from django.http import JsonResponse
-from .models import Leaderboard
+from django.shortcuts import render
 import random
 import json
 
+from .catalog import DOWNLOADS, GAMES
 
-games = ['Animal Hangman', 'African President', 'Hammy Racing']
+
 animals = ['tiger', 'elephant', 'giraffe', 'hippopotamus', 'cheetah']
 
 wrong_messages = ["Better luck next time!", "Try again!"]
 
 
-def signup(request):
-    if request.method == 'POST':
-        form = UserCreationForm(request.POST)
-        if form.is_valid():
-            user = form.save()
-            login(request, user)
-            return redirect('home')
-    else:
-        form = UserCreationForm()
-    return render(request, 'signup.html', {'form': form})
-
-@login_required
-def logout_view(request):
-    auth_logout(request)  # Logs out the user
-    return redirect('home')  # Redirects to the 'home' view
-
 def home(request):
-    return render(request, 'home.html')
+    return render(request, 'home.html', {'downloads': DOWNLOADS, 'games': GAMES})
 
 def select_game(request):
-    return render(request, 'select_game.html')
-    
+    return render(request, 'select_game.html', {'downloads': DOWNLOADS, 'games': GAMES})
+
+def records(request):
+    # The records themselves are kept in the player's browser: see static/records.js
+    return render(request, 'records.html')
 
 def animal_hangman(request):
     if request.method == "POST":
@@ -51,6 +33,8 @@ def animal_hangman(request):
 
         # Get the current game state from session
         word = request.session.get('word')
+        if not word:
+            return JsonResponse({'error': 'This game has expired. Please reload the page.'})
         guessed_letters = request.session.get('guessed_letters', "")
         guessed_wrong_amount = request.session.get('guessed_wrong_amount', 0)
 
@@ -90,15 +74,12 @@ def animal_hangman(request):
 
         # Check for winning condition
         if '_' not in word_tiles:  # Use the updated word_tiles here
-            if request.user.is_authenticated:
-                leaderboard, created = Leaderboard.objects.get_or_create(user=request.user)
-                leaderboard.animal_hangman_games_won += 1
-                leaderboard.save()
             return JsonResponse({
                 'word_tiles': word_tiles,
                 'guessed_letters': guessed_letters,
                 'guessed_wrong_amount': guessed_wrong_amount,
                 'message': 'You won!',
+                'won': True,
                 'game_over': True,
             })
 
@@ -128,13 +109,6 @@ def animal_hangman(request):
         })
 
 def african_president(request):
-        # Check for winning condition
-    if request.method == 'POST':
-        if request.user.is_authenticated:
-            leaderboard, created = Leaderboard.objects.get_or_create(user=request.user)
-            leaderboard.african_president_games_won += 1
-            leaderboard.save()
-            return JsonResponse({'message': 'Win recorded for African President!'})
     return render(request, 'african_president.html')
 
 def cat_owner(request):
@@ -150,49 +124,7 @@ def bust_a_nut(request):
     return render(request, 'bust_a_nut.html')
 
 def hammy_racing(request):
-    if request.method == 'POST':
-        try:
-            data = json.loads(request.body)
-            time = data.get('time')
-
-            if request.user.is_authenticated:
-                leaderboard, created = Leaderboard.objects.get_or_create(user=request.user)
-                leaderboard.hammy_racing_time = time
-                leaderboard.save()
-                return JsonResponse({'message': 'Time saved successfully!'})
-            else:
-                return JsonResponse({'error': 'Time is required'}, status=400)
-        except json.JSONDecodeError:
-            return JsonResponse({'error': 'Invalid JSON'}, status=400)
     return render(request, 'hammy_racing.html')
 
 def hammy_stop(request):
-    if request.method == 'POST':
-        try:
-            data = json.loads(request.body)  # Parse the incoming JSON data
-            score = data.get('score')
-            if score is None:
-                return JsonResponse({'error': 'Score is required'}, status=400)
-            
-            if request.user.is_authenticated:
-                leaderboard, created = Leaderboard.objects.get_or_create(user=request.user)
-                leaderboard.hammy_stop_score = int(score)  # Convert the score to an integer
-                leaderboard.save()
-                return JsonResponse({'message': 'Score saved successfully', 'score': score}, status=200)
-            else:
-                return JsonResponse({'message': 'User not authenticated'}, status=200)
-        except json.JSONDecodeError:
-            return JsonResponse({'error': 'Invalid JSON'}, status=400)
-        except Exception as e:
-            # Log the error for internal debugging (optional)
-            print(f"Error saving score: {str(e)}")
-            return JsonResponse({'error': 'An error occurred while saving the score'}, status=500)
-    
-    # Render the game page for GET requests
     return render(request, 'hammy_stop.html')
-    
-
-def leaderboard(request):
-    # Get all leaderboard entries, ordered by games won in descending order
-    leaderboard_entries = Leaderboard.objects.order_by('-animal_hangman_games_won')
-    return render(request, 'leaderboard.html', {'leaderboard_entries': leaderboard_entries})

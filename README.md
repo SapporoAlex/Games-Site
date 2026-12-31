@@ -1,12 +1,13 @@
 # Hamster Games (Free Gaming Website)
 <img src="https://github.com/SapporoAlex/Games-Site/blob/main/game/static/main/logo.png" width="300px" height="auto">
-This is a full-stack application that allows users to play free games in the browser. They can retain their scores if they sign up and log in. There is room to add more games and features in future. It is currently hosted via Render.
+This is a full-stack application that allows users to play free games in the browser. Their records are kept in their own browser, so there is no need to sign up. There is room to add more games and features in future. It is currently hosted via Render.
 
 <a href="https://hamster-games.onrender.com/">Hamster Games Site</a>
 
 ## Features
 - 4 original games (made by myself)
-- Leaderboard with scores for signed-up users
+- Personal records, kept as JSON in the player's browser (`game/static/records.js`)
+- Games listed in one place (`game/catalog.py`)
 
 ## Games
 - African President

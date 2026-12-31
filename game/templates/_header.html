@@ -1,0 +1,12 @@
+{% load static %}{% url 'home' as home_url %}{% url 'select_game' as library_url %}{% url 'records' as records_url %}
+<header class="hg-header">
+    <a class="hg-brand" href="{{ home_url }}">
+        <img src="{% static 'main/logo.png' %}" alt="">
+        <span>Hamster Games</span>
+    </a>
+    <nav class="hg-nav" aria-label="Main">
+        <a href="{{ home_url }}"{% if request.path == home_url %} aria-current="page"{% endif %}>Home</a>
+        <a href="{{ library_url }}"{% if request.path == library_url %} aria-current="page"{% endif %}>Library</a>
+        <a href="{{ records_url }}"{% if request.path == records_url %} aria-current="page"{% endif %}>Records</a>
+    </nav>
+</header>
