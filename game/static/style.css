@@ -253,6 +253,23 @@ body {
   align-items: stretch;
 }
 
+/* Few games in a row: keep each card the size of the others instead of stretching it */
+.game-grid--downloads {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.game-item .download-note {
+  display: block;
+  padding: 0.7rem 0.3rem 0.2rem;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+#downloads a {
+  text-decoration: none;
+}
+
 .game-item {
   display: flex;
   justify-content: center;
@@ -411,6 +428,10 @@ tbody tr:nth-child(even) {
     gap: 0.9rem;
   }
 
+  .game-grid--downloads {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
   table {
     width: 100%;
   }
@@ -449,6 +470,10 @@ tbody tr:nth-child(even) {
   .game-grid {
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 0.7rem;
+  }
+
+  .game-grid--downloads {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   }
 
   th img {
